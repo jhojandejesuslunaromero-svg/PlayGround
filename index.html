@@ -20,7 +20,7 @@ button{border:1px solid #d77ca7;background:linear-gradient(180deg,#9b1a60,#47072
 </style>
 </head>
 <body><div id="game"><canvas id="c"></canvas>
-<div class="hud"><div class="brand">STARK PROPHECY<b>Bruja Escarlata</b></div><div class="stats"><div class="score">HECHIZOS <strong id="score">0</strong></div><div class="hpbox"><div id="hp"></div></div></div></div>
+<div class="hud"><div class="brand">STARK PROPHECY<b>Bruja Escarlata</b></div><div class="stats"><div class="score">PODER <strong id="score">0</strong> / 500</div><div class="hpbox"><div id="hp"></div></div></div></div>
 <div id="overlay"><div class="panel"><div class="sigil"></div><h1>Caos<br>Desatado</h1><p>Mueve a <em>la Bruja</em>. Absorbe los orbes rojos y esquiva las sombras. Mantén vivo el poder.</p><button id="start">Desatar magia</button></div></div>
 <div class="controls" id="pad"><div class="stick" id="stick"></div></div><button class="spell" id="spell">CAOS</button><div class="hint">WASD / Flechas para mover · Espacio para lanzar</div>
 </div>
@@ -46,7 +46,7 @@ for(let i=orbs.length-1;i>=0;i--){let o=orbs[i];o.a+=dt*3;let qx=player.x-o.x,qy
 for(let i=shadows.length-1;i>=0;i--){let s=shadows[i],qx=player.x-s.x,qy=player.y-s.y,q=Math.hypot(qx,qy)||1;s.x+=qx/q*s.s*dt;s.y+=qy/q*s.s*dt;if(Math.hypot(player.x-s.x,player.y-s.y)<player.r+s.r){hp-=14;shake=12;burst(s.x,s.y,'#bb1d63',12);shadows.splice(i,1)}else if(q<190){s.s+=14*dt}}
 for(let i=bolts.length-1;i>=0;i--){let b=bolts[i];b.x+=Math.cos(b.a)*b.s*dt;b.y+=Math.sin(b.a)*b.s*dt;b.life-=dt*.7;if(b.life<=0||b.x<0||b.x>W||b.y<0||b.y>H){bolts.splice(i,1);continue}for(let j=shadows.length-1;j>=0;j--){let s=shadows[j];if(Math.hypot(b.x-s.x,b.y-s.y)<b.life+s.r*.3+8){burst(s.x,s.y,'#ff4d9a',18);score+=25;shadows.splice(j,1);bolts.splice(i,1);break}}}
 for(let i=particles.length-1;i>=0;i--){let p=particles[i];p.x+=p.vx*dt;p.y+=p.vy*dt;p.vx*=.97;p.vy*=.97;p.life-=dt;if(p.life<=0)particles.splice(i,1)}
-scoreEl.textContent=score;hpEl.style.width=Math.max(0,hp)+'%';if(hp<=0){game=false;overlay.querySelector('h1').innerHTML='El Caos<br>Descansa';overlay.querySelector('p').innerHTML=`Poder acumulado: <em>${score}</em> puntos. Reinvoca tu fuerza.`;document.getElementById('start').textContent='Reintentar';overlay.style.display='flex';overlay.style.opacity=1}
+scoreEl.textContent=score;hpEl.style.width=Math.max(0,hp)+'%';if(score>=500){game=false;overlay.querySelector('h1').innerHTML='Caos<br>Dominado';overlay.querySelector('p').innerHTML=`Has reunido <em>500 puntos</em> de poder. La realidad obedece a tu voluntad.`;document.getElementById('start').textContent='Volver a desatar';overlay.style.display='flex';overlay.style.opacity=1}else if(hp<=0){game=false;overlay.querySelector('h1').innerHTML='El Caos<br>Descansa';overlay.querySelector('p').innerHTML=`Poder acumulado: <em>${score}</em> puntos. Reinvoca tu fuerza.`;document.getElementById('start').textContent='Reintentar';overlay.style.display='flex';overlay.style.opacity=1}
 draw();if(game)requestAnimationFrame(loop)}
 function draw(){ctx.save();ctx.translate((Math.random-.5)*shake,(Math.random-.5)*shake);ctx.clearRect(-20,-20,W+40,H+40);
 ctx.strokeStyle='rgba(224,71,139,.055)';ctx.lineWidth=1;for(let i=0;i<9;i++){ctx.beginPath();ctx.arc(W/2,H*.53,150+i*55+t*8%55,0,7);ctx.stroke()}ctx.strokeStyle='rgba(255,132,184,.08)';ctx.beginPath();ctx.moveTo(0,H*.82);ctx.quadraticCurveTo(W*.5,H*.72,W,H*.82);ctx.stroke();
