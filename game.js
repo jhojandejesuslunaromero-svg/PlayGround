@@ -1,4 +1,4 @@
-import * as THREE from 'three';
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js';
 
 const $=s=>document.querySelector(s), canvas=$('#world');
 const worlds=[['GLOAMWOOD','The Hollow Path','MISTWOOD','#4d5264','#191c2d'],['GOTHIC KEEP','The Widow’s Hall','CASTLE','#57404d','#171322'],['HAUNTED WOOD','The Whispering Boughs','FOREST','#375346','#121b20'],['INFERNAL DEEP','The Cinder March','HELL','#70433d','#231719'],['FROSTFALL','The Glass Kingdom','ICE','#477087','#16232d'],['SKYREALM','The Shattered Aeries','SKY','#687a91','#20253b'],['PELAGIA','The Drowned City','SEA','#287785','#122331'],['SANDS OF TIME','The Hourglass Sea','DESERT','#9b7a50','#34251c'],['ASTRAL SEA','The Quiet Galaxy','SPACE','#53406e','#17132a'],['THE LAST VEIL','The Cosmic Garden','COSMOS','#714b86','#211731']];
