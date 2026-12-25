@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#100d1d" />
+  <title>Lilia — The Arcana Wilds</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main id="game-shell">
+    <canvas id="world" aria-label="Lilia's enchanted forest"></canvas>
+    <div class="vignette"></div>
+    <header class="topbar">
+      <div class="brand"><div class="brand-mark">✦</div><div><div class="eyebrow">THE ARCANA WILDS</div><div class="brand-title">Whisperwood</div></div></div>
+      <div class="chapter"><span class="chapter-dot"></span><span>CHAPTER I</span><b>THE HOLLOW</b></div>
+      <button class="icon-button" id="sound-toggle" aria-label="Toggle sound">♫</button>
+    </header>
+    <section class="quest-card">
+      <div class="quest-kicker"><span>✧</span> CURRENT OMEN</div>
+      <h1>Shadows in the<br><em>Whisperwood</em></h1>
+      <div class="quest-divider"></div>
+      <div class="quest-objective"><span class="objective-icon">◈</span><span>Cleanse the hollow</span><strong id="objective-count">0 / 5</strong></div>
+      <div class="quest-progress"><i id="quest-progress"></i></div>
+      <p>The old paths stir with hungry things.<br>Let the cards remember their shape.</p>
+    </section>
+    <div class="wave-banner" id="wave-banner"><span>✧</span><div><small>THE FOREST STIRS</small><b>Hollow wraiths approach</b></div><span>✧</span></div>
+    <div class="boss-banner" id="boss-banner"><span class="boss-symbol">☽</span><span>THE HOLLOW IS QUIET</span><span class="boss-symbol">☾</span></div>
+    <section class="status-panel">
+      <div class="portrait"><div class="portrait-halo"></div><span>♙</span><i>✦</i></div>
+      <div class="status-info"><div class="name-row"><strong>LILIA</strong><span>THE WANDERING SEER</span></div>
+        <div class="meter-label"><span>VITALITY</span><b id="health-text">100</b></div><div class="meter health"><i id="health-bar"></i></div>
+        <div class="meter-label mana-label"><span>ARCANA</span><b id="mana-text">100</b></div><div class="meter mana"><i id="mana-bar"></i></div>
+      </div>
+    </section>
+    <div class="world-hint" id="world-hint"><span class="hint-key">WASD</span> MOVE <span class="hint-sep">·</span> <span class="hint-key">CLICK</span> THROW A CARD <span class="hint-sep">·</span> <span class="hint-key">SPACE</span> DODGE <span class="hint-sep">·</span> <span class="hint-key">Q</span> MOONFALL</div>
+    <div class="toast" id="toast"></div>
+    <div class="crosshair" id="crosshair"><i></i><i></i></div>
+    <div class="reticle" id="reticle"></div>
+    <div class="mobile-controls" id="mobile-controls">
+      <div class="joystick" id="joystick"><div class="joy-ring"></div><div class="joy-knob" id="joy-knob"></div></div>
+      <div class="action-buttons"><button class="action-card" id="cast-button"><span class="card-glyph">✧</span><small>ARCANA</small></button><button class="action-dodge" id="dodge-button"><span>➤</span><small>DODGE</small></button><button class="action-moon" id="moon-button"><span>☾</span><small>MOONFALL</small></button></div>
+    </div>
+    <div class="completion" id="completion"><div class="completion-card"><div class="completion-spark">✧</div><div class="eyebrow">THE HOLLOW REMEMBERS</div><h2>Peace, for now.</h2><p>The old paths are quiet again. But somewhere beneath the roots, something has begun to dream.</p><button id="again-button">WANDER AGAIN <span>↗</span></button></div></div>
+    <div class="damage-flash" id="damage-flash"></div>
+  </main>
+  <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"}}</script>
+  <script type="module" src="game.js"></script>
+</body>
+</html>
