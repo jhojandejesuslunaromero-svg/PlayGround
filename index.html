@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+  <meta name="theme-color" content="#100d20" />
+  <link rel="icon" href="data:," />
+  <title>Lilia: Arcana Eternal</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+  <link rel="stylesheet" href="styles.css" />
+  <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js"}}</script>
+</head>
+<body>
+  <main id="game-shell">
+    <canvas id="world" aria-label="Lilia's magical battlefield"></canvas>
+    <div class="vignette"></div>
+    <header class="topbar">
+      <div class="brand"><div class="brand-sigil">✦</div><div><span class="eyebrow">THE ARCANA SAGA</span><strong>LILIA <i>·</i> ETERNAL</strong></div></div>
+      <div class="chapter"><span class="chapter-dot"></span><div><small id="world-name">GLOAMWOOD · CHAPTER I</small><strong id="level-name">The Hollow Path</strong></div><span class="chapter-count" id="stage-count">01 / 50</span></div>
+      <div class="top-actions"><button class="icon-btn" id="journal-btn" title="Journal">☷</button><button class="icon-btn" id="pause-btn" title="Pause">Ⅱ</button><button class="icon-btn" id="sound-btn" title="Sound">♫</button></div>
+    </header>
+    <section class="hero-hud">
+      <div class="portrait"><div class="portrait-art">✧</div><span class="level-badge" id="level-badge">1</span></div>
+      <div class="hero-stats">
+        <div class="name-line"><strong>Lilia</strong><span>THE VEILED SEER</span><span class="stat-right" id="level-label">LEVEL 01</span></div>
+        <div class="meter health"><span class="meter-icon">✚</span><div class="meter-track"><i id="health-fill"></i><b id="health-text">100 / 100</b></div></div>
+        <div class="meter mana"><span class="meter-icon">✧</span><div class="meter-track"><i id="mana-fill"></i><b id="mana-text">100 / 100</b></div></div>
+        <div class="xp-row"><span>EXPERIENCE</span><div class="xp-track"><i id="xp-fill"></i></div><span id="xp-text">0 / 100</span></div>
+      </div>
+    </section>
+    <div class="wave-pill"><span class="wave-pulse"></span><span id="wave-label">WAVE 01</span><b id="enemy-count">3 WRAITHS</b></div>
+    <section class="boss-hud" id="boss-hud"><div class="boss-icon">♜</div><div class="boss-info"><div><span id="boss-title">THE HOLLOW KING</span><small>ANCIENT · WORLD EATER</small></div><b id="boss-health-label">100%</b></div><div class="boss-track"><i id="boss-fill"></i></div></section>
+    <aside class="quest-card"><div class="quest-ornament">✥</div><div><small>CURRENT OMEN</small><strong id="quest-title">A whisper in the dark</strong><span id="quest-copy">Defeat the shadow wraiths</span></div><div class="quest-check" id="quest-check">0/3</div></aside>
+    <div class="toast" id="toast"></div>
+    <div class="damage-flash" id="damage-flash"></div>
+    <div class="controls-hint" id="controls-hint"><span>W A S D</span> MOVE <i>·</i> <span>F</span> THROW <i>·</i> <span>SHIFT</span> DODGE <i>·</i> <span>Q</span> WARD</div>
+    <div class="mobile-stick" id="stick"><div class="stick-ring"><div id="stick-nub"></div></div></div>
+    <div class="mobile-actions">
+      <button class="action-btn dodge" data-action="dodge"><span>◌</span><small>DODGE</small></button>
+      <button class="action-btn ward" data-action="ward"><span>⬡</span><small>WARD</small></button>
+      <button class="action-btn throw" data-action="throw"><span>✦</span><small>CAST</small></button>
+      <button class="action-btn special" data-action="special"><span>☼</span><small>SPECIAL</small></button>
+    </div>
+    <div class="bottom-deck"><div class="deck-heading"><span>✧ YOUR ARCANA</span><button id="collection-btn">COLLECTION <b>↗</b></button></div><div class="card-row" id="card-row"></div><div class="combo-note"><span>✦</span> WEAVE TWO CARDS TO UNLEASH A COMBO</div></div>
+    <div class="objective-banner" id="objective-banner"><span>✧</span><div><small>NEW OBJECTIVE</small><strong>Clear the hollow path</strong></div></div>
+    <div class="overlay" id="overlay">
+      <div class="menu-card title-card"><div class="title-stars">✦　✧　✦</div><div class="overline">A THIRD-PERSON ACTION RPG</div><h1>LILIA <em>·</em><br><span>ARCANA ETERNAL</span></h1><p>When the world ends, the cards remember.</p><div class="title-rule"><i></i> ✦ <i></i></div><div class="continue-note" id="continue-note">A new prophecy awaits.</div><button class="primary-btn" id="start-btn">ENTER THE VEIL <span>→</span></button><div class="title-footer"><span>50 CHAPTERS</span><span>✧</span><span>16 LIVING ARCANA</span><span>✧</span><span>ONE FINAL FATE</span></div></div>
+    </div>
+    <div class="panel-overlay hidden" id="panel-overlay"><div class="menu-card panel-card"><button class="close-btn" id="panel-close">×</button><div class="overline" id="panel-kicker">THE ARCHIVE</div><h2 id="panel-title">Card collection</h2><p id="panel-subtitle">An illustrated history of the cards that answer your call.</p><div id="panel-content"></div></div></div>
+    <div class="level-up" id="level-up"><div>✧ A NEW THREAD IN FATE ✧</div><strong>LEVEL <span id="levelup-num">02</span></strong><p id="unlock-text">Your magic grows brighter.</p><button class="primary-btn" id="levelup-close">CONTINUE <span>→</span></button></div>
+    <div class="pause-screen hidden" id="pause-screen"><div class="menu-card pause-card"><div class="overline">THE VEIL HOLDS ITS BREATH</div><h2>Journey paused</h2><p>Take a moment, Seer.</p><button class="primary-btn" id="resume-btn">RETURN TO BATTLE <span>→</span></button><button class="text-btn" id="save-btn">SAVE YOUR JOURNEY</button></div></div>
+  </main>
+  <script type="module" src="game.js"></script>
+</body>
+</html>
